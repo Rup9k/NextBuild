@@ -1,0 +1,65 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Личный кабинет — NextBuild{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Личный кабинет</h1>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h2 class="h4">Данные пользователя</h2>
+        <p class="mb-1"><strong>Логин:</strong> {{ user.username }}</p>
+        <p class="mb-0"><strong>Email:</strong> {{ user.email|default:"Не указан" }}</p>
+    </div>
+</div>
+
+<h2 class="h4 mb-3">История заказов</h2>
+
+{% if orders %}
+    {% for order in orders %}
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <strong>Заказ №{{ order.id }}</strong>
+                <span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+            </div>
+
+            <div class="card-body">
+                <p class="mb-1"><strong>ФИО:</strong> {{ order.full_name }}</p>
+                <p class="mb-1"><strong>Телефон:</strong> {{ order.phone }}</p>
+                <p class="mb-1"><strong>Адрес:</strong> {{ order.address }}</p>
+                <p class="mb-1"><strong>Оплата:</strong> {{ order.get_payment_method_display }}</p>
+                <p class="mb-3"><strong>Статус:</strong> {{ order.get_status_display }}</p>
+
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Количество</th>
+                                <th>Цена</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                                <tr>
+                                    <td>{{ item.product.name }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>{{ item.price }} ₽</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="fs-5 fw-bold text-end mb-0">
+                    Итого: {{ order.total_price }} ₽
+                </p>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-secondary">
+        У вас пока нет заказов.
+    </div>
+{% endif %}
+{% endblock %}

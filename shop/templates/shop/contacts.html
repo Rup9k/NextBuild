@@ -1,0 +1,83 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Контакты — NextBuild{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Контакты</h1>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Магазин NextBuild</h2>
+
+                <p>
+                    NextBuild — интернет-магазин строительных материалов,
+                    инструментов и товаров для ремонта.
+                </p>
+
+                <p class="mb-2">
+                    <strong>Адрес:</strong> г. Городской, ул. Уличная, д. 12
+                </p>
+
+                <p class="mb-2">
+                    <strong>Телефон:</strong> +7 (900) 123-45-67
+                </p>
+
+                <p class="mb-2">
+                    <strong>Email:</strong> info@nextbuild.ru
+                </p>
+
+                <p class="mb-0">
+                    <strong>Режим работы:</strong> ежедневно с 9:00 до 20:00
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Обратная связь</h2>
+
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Ваше имя</label>
+                        <input type="text" class="form-control" placeholder="Введите имя">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Телефон или email</label>
+                        <input type="text" class="form-control" placeholder="Как с вами связаться">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Сообщение</label>
+                        <textarea class="form-control" rows="4" placeholder="Введите сообщение"></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-warning w-100">
+                        Отправить сообщение
+                    </button>
+
+                    <p class="text-muted small mt-3 mb-0">
+                        Форма обратной связи представлена в демонстрационном виде.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mt-4">
+    <div class="card-body">
+        <h2 class="h4 mb-3">Как нас найти</h2>
+
+        <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 260px;">
+            <span class="text-muted">
+                Здесь может быть размещена карта расположения магазина
+            </span>
+        </div>
+    </div>
+</div>
+{% endblock %}

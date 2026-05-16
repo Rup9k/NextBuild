@@ -1,0 +1,77 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Корзина — NextBuild{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Корзина</h1>
+
+{% if cart_items %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th style="width: 220px;">Количество</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            <strong>{{ item.product.name }}</strong><br>
+                            <span class="text-muted">{{ item.product.category.name }}</span><br>
+                            <span class="text-muted small">На складе: {{ item.product.stock }} шт.</span>
+                        </td>
+
+                        <td>{{ item.product.price }} ₽</td>
+
+                        <td>
+                            <form method="post" action="{% url 'cart_update' item.product.id %}" class="d-flex gap-2">
+                                {% csrf_token %}
+                                <input
+                                    type="number"
+                                    name="quantity"
+                                    value="{{ item.quantity }}"
+                                    min="0"
+                                    max="{{ item.product.stock }}"
+                                    class="form-control form-control-sm"
+                                >
+                                <button type="submit" class="btn btn-outline-dark btn-sm">
+                                    Обновить
+                                </button>
+                            </form>
+                        </td>
+
+                        <td>{{ item.total }} ₽</td>
+
+                        <td>
+                            <a href="{% url 'cart_remove' item.product.id %}" class="btn btn-outline-danger btn-sm">
+                                Удалить
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <a href="{% url 'catalog' %}" class="btn btn-outline-secondary">Продолжить покупки</a>
+
+        <div class="text-end">
+            <p class="fs-4 fw-bold mb-2">Итого: {{ total_price }} ₽</p>
+            <a href="{% url 'checkout' %}" class="btn btn-warning btn-lg">Оформить заказ</a>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-secondary">
+        Ваша корзина пока пуста.
+    </div>
+
+    <a href="{% url 'catalog' %}" class="btn btn-warning">Перейти в каталог</a>
+{% endif %}
+{% endblock %}

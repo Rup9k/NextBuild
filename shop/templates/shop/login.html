@@ -1,0 +1,59 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Вход — NextBuild{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-2 text-center">Вход</h1>
+                <p class="text-muted text-center mb-4">
+                    Войдите в аккаунт для оформления заказов
+                </p>
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Неверный логин или пароль.
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Логин</label>
+                        <input 
+                            type="text" 
+                            name="username" 
+                            class="form-control" 
+                            required
+                            placeholder="Введите логин"
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Пароль</label>
+                        <input 
+                            type="password" 
+                            name="password" 
+                            class="form-control" 
+                            required
+                            placeholder="Введите пароль"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 py-2">
+                        Войти
+                    </button>
+                </form>
+
+                <p class="text-center mt-3 mb-0">
+                    Нет аккаунта?
+                    <a href="{% url 'register' %}">Зарегистрироваться</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
